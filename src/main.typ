@@ -2,7 +2,7 @@
 
 #let author = "Basil Feitknecht"
 #let location = "Zürich, CH"
-#let email = `bfeitknecht@ethz.ch`
+#let email = link("mailto:bfeitknecht@ethz.ch")
 #let phone = "+41762116450"
 #let portfolio = link("https://0xbf.ch")[`0xbf.ch`]
 #let linkedin = link("https://linkedin.com/in/bfeitknecht", icon("assets/linkedin.svg"))
