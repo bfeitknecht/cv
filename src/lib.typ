@@ -1,8 +1,8 @@
 #let resume(
   author: "Your Name",
   contact: (),
-  // font: "New Computer Modern
-  font: "Libertinus Serif",
+  font: "STIX Two Text",
+  mono: "CommitMono Nerd Font Mono",
   size: 11pt,
   lang: "en",
   body,
@@ -14,6 +14,7 @@
     lang: lang,
     ligatures: false,
   )
+  show raw: set text(font: mono)
   set page(
     paper: "a4",
     margin: 1in,
@@ -21,6 +22,8 @@
   set par(justify: true)
 
   show link: underline
+
+  set line(stroke: (cap: "round"))
   show heading.where(level: 1): set text(weight: "bold", size: 2 * size)
   show heading.where(level: 2): it => {
     set text(weight: "medium", size: 11pt)
@@ -30,7 +33,9 @@
 
   heading(author)
 
-  contact.filter(it => it != none).join(" · ")
+  // `contact` is an array of lines, each line an array of items joined by " · ".
+  // `none` items are skipped, and lines left empty are dropped.
+  contact.map(line => line.filter(it => it != none).join(" · ")).filter(line => line != none).join(linebreak())
 
   body
 }
@@ -39,6 +44,7 @@
   box(image(path, height: 1em), baseline: 25%)
 }
 
+
 // left: degree /over institution
 // right: date /over location
 #let education(
@@ -46,8 +52,8 @@
   degree: none,
   location: none,
   date: "Past – Present",
-) = block(
-  below: 1.5em,
+  description: none,
+) = block(below: 1.5em, {
   grid(
     columns: (1fr, auto),
     column-gutter: 1em,
@@ -55,8 +61,11 @@
     align: (left, right),
     text(weight: "bold", institution), date,
     degree, location,
-  ),
-)
+  )
+  if description != none {
+    block(above: 0.5em, description)
+  }
+})
 
 // left: role /over company
 // right: date /over location
@@ -106,16 +115,13 @@
   }
 })
 
-// left: category
-// right: items
+// category /over description
 #let skill(
   category: "Category",
-  items: (),
-) = block(
-  below: 0.8em,
-  grid(
-    columns: (1fr, auto),
-    column-gutter: 1em,
-    text(weight: "bold", category), items.join(", "),
-  ),
-)
+  description: none,
+) = block(below: 1.5em, {
+  text(weight: "bold", category)
+  if description != none {
+    block(above: 0.5em, description)
+  }
+})

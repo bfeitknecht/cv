@@ -2,44 +2,36 @@
 
 #let author = "Basil Feitknecht"
 #let location = "Zürich, CH"
-#let email = link("mailto:bfeitknecht@ethz.ch")
-#let phone = "+41762116450"
-#let portfolio = link("https://0xbf.ch")[`0xbf.ch`]
-#let linkedin = link("https://linkedin.com/in/bfeitknecht", icon("assets/linkedin.svg"))
-#let github = link("https://github.com/bfeitknecht", icon("assets/github.svg"))
-// #let orcid = link("https://orcid.org/0009-0008-5299-0778", icon("assets/orcid.svg"))
+#let phone = `+41762116450`
+#let email = link("mailto:bfeitknecht@ethz.ch", `bfeitknecht@ethz.ch`)
+#let website = link("https://0xbf.ch")[#icon("assets/portfolio.svg")#h(0.25em)`0xbf.ch`]
+#let linkedin = link(
+  "https://linkedin.com/in/bfeitknecht",
+)[#icon("assets/linkedin.svg")#h(0.25em)`linkedin.com/in/bfeitknecht`]
+#let github = link("https://github.com/bfeitknecht")[#icon("assets/github.svg")#h(0.25em)`github.com/bfeitknecht`]
+#let tangled = link("https://tangled.org/0xbf.ch")[#icon("assets/tangled.svg")#h(0.25em)`tangled.org/0xbf.ch`]
+#let bluesky = link("https://bsky.app/profile/0xbf.ch")[#icon("assets/bluesky.svg")#h(0.25em)`bsky.app/profile/0xbf.ch`]
+#let orcid = link(
+  "https://orcid.org/0009-0008-5299-0778",
+)[#icon("assets/orcid.svg")#h(0.25em)`orcid.org/0009-0008-5299-0778`]
 
 #show: resume.with(
   author: author,
   contact: (
-    location,
-    phone,
-    email,
-    portfolio,
-    github,
-    linkedin,
-    // orcid,
+    (location, phone, email),
+    (
+      website,
+      linkedin,
+      github,
+      // tangled,
+      // bluesky,
+      // orcid,
+    ),
   ),
-  // font: "Helvetica Neue",
-  size: 10pt,
+  font: "STIX Two Text",
+  mono: "CommitMono Nerd Font Mono",
+  size: 11pt,
   lang: "en",
-)
-
-== Skills
-
-#skill(
-  category: "Languages",
-  items: ("Native German", "Fluent English", "Good French"),
-)
-
-#skill(
-  category: "Programming Languages",
-  items: ("Java", "Rust", "Haskell", "Python", "C", "JavaScript"),
-)
-
-#skill(
-  category: "Development and Operations",
-  items: ("Docker", "Kubernetes", "Linux", "Git", "CI/CD", "Nix"),
 )
 
 == Education
@@ -49,85 +41,84 @@
   degree: "Matura (English Immersion)",
   location: "Glarus, CH",
   date: "August 2015 – June 2022",
+  description: [
+    - Auditorium technical team member
+    - Exchange year in Phoenix AZ, USA
+    - Student council member, president
+  ],
 )
-
-// #education(
-//   institution: "Cesar Chavez High School",
-//   degree: "Exchange Year",
-//   location: "Phoenix AZ, USA",
-//   date: "August 2019 – April 2020",
-// )
 
 #education(
   institution: "ETH Zürich",
   degree: "BSc Computer Science",
   location: "Zürich, CH",
-  date: "September 2023 – June 2027",
+  date: "September 2023 – Present",
 )
 
 // #education(
 //   institution: "ETH Zürich",
 //   degree: "MSc Computer Science",
 //   location: "Zürich, CH",
-//   date: "September 2027 – June 2029",
+//   date: "September 2027 – Present",
 // )
 
 == Experiences
 
 #work(
-  company: "Verein Kulturzentrum Holästei, Glarus",
+  company: "Freelance",
   role: "Event Technician",
   date: "October 2020 – August 2023",
-  location: "Glarus, CH",
-  description: [
-    - Set up and operated light and sound equipment for live events.
-    - Maintained and troubleshooted light and sound systems.
-    - Collaborated with event organizers to meet specified requirements.
-  ],
+  location: "Various",
 )
 
+// TODO: match actual contract
 #work(
-  company: "Heilpädagogisches Zentrum, Niederurnen",
+  company: "Heilpädagogisches Zentrum",
   role: "Teaching Assistant",
   date: "September 2022 – December 2022",
   location: "Niederurnen, CH",
 )
 
 #work(
-  company: "Wesser AG Schweiz, CH",
+  company: "Wesser AG Schweiz",
   role: "Dialoguer",
   location: "Various",
   date: "April 2023 – August 2023",
 )
 
-== Projects, Extracurriculars
+
+== Extracurriculars
 
 #project(
-  name: link("https://github.com/bfeitknecht/impli")[`impli`],
-  date: "April 2025 – March 2026",
-  description: [
-    - Interpreter for the IMP programming language in Haskell.
-    - Web-based frontend with WASM and Preact framework.
-    - CI/CD pipelines for testing and deployment using GitHub Actions.
-  ],
-)
-
-#project(
-  name: link("https://github.com/bfeitknecht/infra")[Home Infra],
-  date: "August 2026 – Present",
-  description: [
-    - Talos Linux nodes running Kubernetes cluster.
-    - Deployment with Helm, and via Flux CD.
-  ],
-)
-
-#project(
-  name: link("https://sos.ethz.ch/vsos")[SOSETH/vsos],
+  name: link("https://sos.ethz.ch/vsos")[SOSETH / VSOS],
   role: "Active Member",
   date: "March 2024 – Present",
   description: [
-    - Manage Proxmox cluster with over 200 user VMs.
-    - Set up new blade center.
-    - Research and implement integration of user identity system with Switch Edu-ID.
+    - Set up new blade center
+    - Manage Proxmox cluster with over 200 user VMs
+    - Integrate user identity system with Switch edu-ID
+  ],
+)
+
+== Skills
+
+#skill(
+  category: "Languages",
+  description: [
+    Native German, Fluent English, Good French
+  ],
+)
+
+#skill(
+  category: "Programming Languages",
+  description: [
+    Rust, Python, C, Haskell, Java, JavaScript, Shell
+  ],
+)
+
+#skill(
+  category: "Development and Operations",
+  description: [
+    Linux, Git, Docker, Kubernetes, CI/CD
   ],
 )
