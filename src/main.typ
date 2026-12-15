@@ -4,13 +4,21 @@
 #let location = "Zürich, CH"
 #let phone = `+41762116450`
 #let email = link("mailto:bfeitknecht@ethz.ch", `bfeitknecht@ethz.ch`)
-#let website = link("https://0xbf.ch")[#icon("assets/portfolio.svg")#h(0.25em)`0xbf.ch`]
+#let website = link(
+  "https://0xbf.ch",
+)[#icon("assets/portfolio.svg")#h(0.25em)`0xbf.ch`]
 #let linkedin = link(
   "https://linkedin.com/in/bfeitknecht",
 )[#icon("assets/linkedin.svg")#h(0.25em)`linkedin.com/in/bfeitknecht`]
-#let github = link("https://github.com/bfeitknecht")[#icon("assets/github.svg")#h(0.25em)`github.com/bfeitknecht`]
-#let tangled = link("https://tangled.org/0xbf.ch")[#icon("assets/tangled.svg")#h(0.25em)`tangled.org/0xbf.ch`]
-#let bluesky = link("https://bsky.app/profile/0xbf.ch")[#icon("assets/bluesky.svg")#h(0.25em)`bsky.app/profile/0xbf.ch`]
+#let github = link(
+  "https://github.com/bfeitknecht",
+)[#icon("assets/github.svg")#h(0.25em)`github.com/bfeitknecht`]
+#let tangled = link(
+  "https://tangled.org/0xbf.ch",
+)[#icon("assets/tangled.svg")#h(0.25em)`tangled.org/0xbf.ch`]
+#let bluesky = link(
+  "https://bsky.app/profile/0xbf.ch",
+)[#icon("assets/bluesky.svg")#h(0.25em)`bsky.app/profile/0xbf.ch`]
 #let orcid = link(
   "https://orcid.org/0009-0008-5299-0778",
 )[#icon("assets/orcid.svg")#h(0.25em)`orcid.org/0009-0008-5299-0778`]
@@ -112,7 +120,7 @@
 #skill(
   category: "Programming Languages",
   description: [
-    Rust, Python, C, Haskell, Java, JavaScript, Shell
+    Rust, Python, C, Haskell, Java, JavaScript, Shell, (System)Verilog, LLVM
   ],
 )
 
