@@ -20,18 +20,18 @@ Nerd Font). Enter the shell with direnv (`direnv allow`) or `nix develop`.
 ## Develop
 
 ```sh
-just compile       # build public/cv.pdf
-just watch         # rebuild public/cv.pdf on every change
+just serve         # rebuild public/cv.pdf on every change
+just build         # build public/cv.pdf
 just fmt           # format every file
-just check         # format, compile
+just check         # everything CI runs: format, a build without warnings
 just clean         # remove public/
 ```
 
-`compile` and `watch` take a target. Keep a private copy, for example with
+`serve` and `build` take a target. Keep a private copy, for example with
 more contact details, in `.private/` (git ignores it):
 
 ```sh
-just watch .private/main.typ
+just serve .private/main.typ
 ```
 
 Import the library from there with `#import "../src/lib.typ": *`.

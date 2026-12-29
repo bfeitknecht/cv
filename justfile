@@ -1,37 +1,39 @@
 # The commands for this repository.
 
-# The PDF that `compile` and `watch` write.
+# The PDF that `serve` and `build` write.
 out := "public/cv.pdf"
 
-# List the recipes
+# List the commands
 default:
     @just --list
 
-# Compile the CV into public/cv.pdf. `target` can be a private copy, such as .private/main.typ.
-compile target="src/main.typ":
-    @mkdir -p "$(dirname "{{ out }}")"
-    typst compile --root . "{{ target }}" "{{ out }}"
-
-# Recompile public/cv.pdf on every change. Open the PDF in a viewer that reloads.
-watch target="src/main.typ":
+# Rebuild public/cv.pdf on every change. Open the PDF in a viewer that reloads.
+serve target="src/main.typ":
     @mkdir -p "$(dirname "{{ out }}")"
     typst watch --root . "{{ target }}" "{{ out }}"
 
-# Format every file (treefmt.toml). `just fmt --check` only reports.
-fmt *flags:
-    treefmt {{ if flags == "--check" { "--ci" } else { flags } }}
+# Compile the CV into public/cv.pdf. `target` can be a private copy, such as .private/main.typ.
+build target="src/main.typ":
+    @mkdir -p "$(dirname "{{ out }}")"
+    typst compile --root . "{{ target }}" "{{ out }}"
 
-# Everything CI runs: format check, compile. Writes no files in the repository.
-check: (fmt "--check")
+# Format every file (treefmt.toml). --check only reports.
+[arg("check", long, value="--ci")]
+fmt check="":
+    treefmt {{ check }}
+
+# Compile in a temporary directory. A warning, such as a missing font, is an error.
+test:
     #!/usr/bin/env bash
     set -euo pipefail
     tmp="$(mktemp -d)"
     trap 'rm -rf "${tmp}"' EXIT
     typst compile --root . src/main.typ "${tmp}/cv.pdf" 2>"${tmp}/log" || { cat "${tmp}/log"; exit 1; }
-    # A missing font is only a warning in Typst. Here it is an error.
-    if [ -s "${tmp}/log" ]; then cat "${tmp}/log"; exit 1; fi
-    echo "check: passed"
+    if [[ -s "${tmp}/log" ]]; then cat "${tmp}/log"; exit 1; fi
 
-# Remove the files that the recipes make
+# Everything CI runs: format, test
+check: (fmt "--ci") test
+
+# Remove build output
 clean:
     rm -rf public

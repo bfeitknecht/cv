@@ -22,11 +22,11 @@
         pkgs.writeShellApplication {
           name = "treefmt";
           runtimeInputs = [
-            pkgs.typstyle
             pkgs.nixfmt
             pkgs.prettier
             pkgs.taplo
             pkgs.just
+            pkgs.typstyle
           ];
           text = ''exec ${pkgs.lib.getExe pkgs.treefmt} "$@"'';
         };
@@ -36,8 +36,8 @@
         default = pkgs.mkShellNoCC {
           packages = [
             (treefmt pkgs)
-            pkgs.typst
             pkgs.just
+            pkgs.typst
           ];
           # The fonts of the CV: STIX Two and Commit Mono (Nerd Font).
           TYPST_FONT_PATHS = "${pkgs.stix-two}/share/fonts:${pkgs.nerd-fonts.commit-mono}/share/fonts";

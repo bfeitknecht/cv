@@ -1,4 +1,10 @@
+# Common
+.DS_Store
 .direnv/
 .private/
-public/
+result
+result-*
+
+# This project
+/public/
 *.pdf

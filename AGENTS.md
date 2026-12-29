@@ -11,4 +11,4 @@ The knot is `origin`. Push only there. GitHub is a mirror. Tag only on request.
 ## Finish
 
 - Run `just fmt`, then `just check`. CI runs the same checks.
-- Look at the PDF after a layout change: `just compile`.
+- Look at the PDF after a layout change: `just build`.
