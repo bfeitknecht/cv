@@ -17,11 +17,11 @@ watch target="src/main.typ":
     @mkdir -p "$(dirname "{{ out }}")"
     typst watch --root . "{{ target }}" "{{ out }}"
 
-# Format every file (treefmt.toml). `just fmt --check` only reports (CI uses it).
+# Format every file (treefmt.toml). `just fmt --check` only reports.
 fmt *flags:
     treefmt {{ if flags == "--check" { "--ci" } else { flags } }}
 
-# Do the format check and compile. Writes no files in the repository.
+# Everything CI runs: format check, compile. Writes no files in the repository.
 check: (fmt "--check")
     #!/usr/bin/env bash
     set -euo pipefail

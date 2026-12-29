@@ -17,13 +17,13 @@ of the library is in [docs/api.md](docs/api.md).
 The flake supplies Typst, just, treefmt and the fonts (STIX Two, Commit Mono
 Nerd Font). Enter the shell with direnv (`direnv allow`) or `nix develop`.
 
-## Commands
+## Develop
 
 ```sh
 just compile       # build public/cv.pdf
 just watch         # rebuild public/cv.pdf on every change
 just fmt           # format every file
-just check         # format check and compile, as CI does
+just check         # format, compile
 just clean         # remove public/
 ```
 
